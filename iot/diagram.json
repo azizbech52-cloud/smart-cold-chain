@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Smart Cold Chain",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ds18b20", "id": "temp1", "top": -77.4, "left": 138.5, "attrs": { "temperature": "5" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 40, "left": 220, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -40, "left": 100, "attrs": { "value": "4700" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "temp1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "temp1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "temp1:DQ", "esp:4", "green", [ "v0" ] ],
+    [ "r1:1", "temp1:VCC", "red", [] ],
+    [ "r1:2", "temp1:DQ", "green", [] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "bz1:2", "esp:5", "orange", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:#1e293b;border-bottom:1px solid #334155}
+header h1{font-size:20px;margin:0}
+header select{background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:6px 10px}
+.badge{padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.NORMAL{background:#16a34a}.AT_RISK{background:#d97706}.WARNING{background:#ea580c}.CRITICAL{background:#dc2626;animation:blink 1s infinite}
+.NONE{background:#475569}
+@keyframes blink{50%{opacity:.55}}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 22px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px}
+.card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8}
+.kpis{grid-column:1/3;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi .v{font-size:34px;font-weight:700}
+.kpi .s{color:#94a3b8;font-size:12px}
+#map{height:320px;border-radius:8px}
+.wide{grid-column:1/3}
+.alert{padding:8px 10px;border-left:4px solid;margin-bottom:6px;background:#0f172a;border-radius:4px;font-size:13px}
+.alert.critical{border-color:#dc2626}.alert.warning{border-color:#f59e0b}.alert.info{border-color:#22c55e}
+.alert small{color:#94a3b8;display:block}
+.scroll{max-height:320px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #334155}
+th{color:#94a3b8;position:sticky;top:0;background:#1e293b}
+.tabs button{background:none;border:none;color:#94a3b8;font-weight:700;cursor:pointer;margin-right:12px;padding:0 0 6px;border-bottom:2px solid transparent}
+.tabs button.on{color:#e2e8f0;border-color:#38bdf8}
+.empty{color:#64748b;padding:20px;text-align:center}
+@media(max-width:800px){main{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr;grid-column:1}.wide{grid-column:1}}
